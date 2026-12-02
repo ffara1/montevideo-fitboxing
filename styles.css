@@ -148,19 +148,23 @@ header {
 
 
 .disciplina-imagen {
-    width: 260px;
-    height: 260px;
+    width: 240px;
+    height: 240px;
+    aspect-ratio: 1 / 1;
+    flex-shrink: 0;
     border-radius: 50%;
     border: 3px solid #FACC15;
+    overflow: hidden;
     background-color: #1C1C1C;
-    overflow: hidden; 
-
 }
 
 .disciplina-imagen img {
     width: 100%;
     height: 100%;
-    
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    border-radius: 50%;
 }
 
 
@@ -429,4 +433,51 @@ footer a {
 footer a:hover {
     color: #FACC15;
     transition: color 0.5s;
+}
+
+
+/* Adaptación para celulares */
+@media (max-width: 768px) {
+
+    /* 1. Apila el logo arriba y el menú abajo para que no se corte */
+    header {
+        flex-direction: column;
+        padding: 15px 10px;
+        gap: 10px;
+    }
+
+    .menu-principal {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    /* 2. Pone la foto circular arriba y el texto abajo en las disciplinas */
+    .seccion-disciplina,
+    .seccion-disciplina.invertida {
+        flex-direction: column;
+        text-align: center;
+        padding: 35px 20px;
+    }
+
+    .disciplina-imagen {
+        width: 210px;
+        height: 210px;
+        margin: 0 auto;
+    }
+
+    /* 3. Apila también la sección de Formación de Instructores */
+    .seccion-cursos {
+        flex-direction: column;
+        text-align: center;
+        padding: 35px 20px;
+    }
+
+    /* 4. Ajusta tarjetas y mapa al ancho del celular sin desbordar */
+    .tarjeta-horario,
+    .tarjeta-precio,
+    .mapa-caja iframe {
+        width: 100%;
+        max-width: 350px;
+    }
 }
