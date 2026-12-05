@@ -1,11 +1,12 @@
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap');
-
+* {
+    box-sizing: border-box;
+}
 body {
     background-color: #111111;
     color: #FFFFFF;
     font-family: "Montserrat", sans-serif;
     margin: 0;
-    padding: 0;
 }
 
 header {
@@ -125,24 +126,15 @@ header {
     background-color: #111111;
 }
 
-.bloque-disciplina-invertido {
-    display: flex;
-    flex-direction: row-reverse;
-    justify-content: center;
-    align-items: stretch;
-    gap: 30px;
-    padding: 50px 20px;
-    background-color: #111111;
-}
 
 .disciplina-texto {
     width: 100%;    
-    max-width: 600px;    
+    max-width: 650px;    
     background-color: #1C1C1C;
     border: 1px solid #333333;
     border-top: 4px solid #FACC15;
     border-radius: 8px;
-    padding: 25px;
+    padding: 20px;
 }
 
 
@@ -454,17 +446,25 @@ footer a:hover {
     }
 
     /* 2. Pone la foto circular arriba y el texto abajo en las disciplinas */
+    .bloque-disciplina,
+    .bloque-disciplina.invertida,
     .seccion-disciplina,
     .seccion-disciplina.invertida {
         flex-direction: column;
-        text-align: center;
-        padding: 35px 20px;
+        padding: 35px 15px;
+        gap: 20px;
     }
 
     .disciplina-imagen {
         width: 210px;
         height: 210px;
         margin: 0 auto;
+    }
+
+    .disciplina-texto {
+        width: 100%;
+        max-width: 100%;
+        padding: 20px;
     }
 
     /* 3. Apila también la sección de Formación de Instructores */
@@ -477,6 +477,7 @@ footer a:hover {
     /* 4. Ajusta tarjetas y mapa al ancho del celular sin desbordar */
     .tarjeta-horario,
     .tarjeta-precio,
+    .horarios-texto,
     .mapa-caja iframe {
         width: 100%;
         max-width: 350px;
