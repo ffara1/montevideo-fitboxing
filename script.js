@@ -1,17 +1,16 @@
-// 1. Conectar cada botón "Elegir plan" a WhatsApp con el nombre y precio de su tarjeta
 const numeroWhatsApp = "59896915224";
+
+// 1. Botones "Elegir plan" (lee automáticamente el nombre y precio de cada tarjeta)
 const botonesPlan = document.querySelectorAll(".boton-plan");
 
 botonesPlan.forEach(function (boton) {
     boton.addEventListener("click", function (evento) {
-        evento.preventDefault(); // Evita abrir Instagram y redirige a WhatsApp
+        evento.preventDefault();
 
-        // Busca la tarjeta padre y lee su título (h3) y precio (.valor)
         const tarjeta = boton.closest(".tarjeta-precio");
         const nombrePlan = tarjeta.querySelector("h3").textContent;
         const precioPlan = tarjeta.querySelector(".valor").textContent;
 
-        // Arma el mensaje automático y abre WhatsApp en una pestaña nueva
         const mensaje = `Hola, me interesa anotarme al plan ${nombrePlan} (${precioPlan}).`;
         const enlaceWhatsApp = `https://wa.me/${numeroWhatsApp}?text=${encodeURIComponent(mensaje)}`;
 
@@ -19,19 +18,28 @@ botonesPlan.forEach(function (boton) {
     });
 });
 
-// 2. Permitir abrir y cerrar el submenú "Entrenamiento" al tocarlo en celulares
+// 2. Botón "Consultar próximas fechas" de Formación de Instructores
+const botonCurso = document.querySelector("#cursos .boton-curso");
+
+if (botonCurso) {
+    botonCurso.addEventListener("click", function (evento) {
+        evento.preventDefault();
+
+        const mensajeCurso = "Hola, me interesa el Curso de Formación de Instructores de Fitboxing. ¿Cuáles son las próximas fechas y requisitos?";
+        const enlaceWhatsApp = `https://wa.me/${numeroWhatsApp}?text=${encodeURIComponent(mensajeCurso)}`;
+
+        window.open(enlaceWhatsApp, "_blank");
+    });
+}
+
+// 3. Menú desplegable táctil en celulares
 const itemDesplegable = document.querySelector(".item-desplegable");
 const enlaceEntrenamiento = itemDesplegable.querySelector("a");
 const sublista = itemDesplegable.querySelector(".sublista");
 
 enlaceEntrenamiento.addEventListener("click", function (evento) {
-    // Si estamos en una pantalla chica (celular), alterna mostrar/ocultar la sublista
     if (window.innerWidth <= 768) {
         evento.preventDefault();
-        if (sublista.style.display === "block") {
-            sublista.style.display = "none";
-        } else {
-            sublista.style.display = "block";
-        }
+        sublista.style.display = (sublista.style.display === "block") ? "none" : "block";
     }
 });
